@@ -9,6 +9,25 @@ Reverse proxy unico (Caddy in Docker) del server che ospita le piattaforme
 Server dedicato configurato da zero, senza Virtualmin; ogni progetto è clonato in
 `/opt/<nome-repo>`. Questo repo contiene solo configurazione, nessuna applicazione.
 
+## Linee guida comuni
+
+Questo repo segue le linee guida delle piattaforme AGESCI Campania:
+<https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
+
+- **Linee guida: v1.0** — se la versione pubblicata è più recente, leggere le «Azioni per i
+  progetti» nel suo `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
+- **Archetipo**: C (servizio configurato: Caddy). Le sezioni su Django (§ 6) e interfaccia (§ 7)
+  non si applicano.
+- Questo repo **è proprietario** del contratto `docs/INTEGRAZIONE.md`, richiamato al § 0.2 e al
+  § 10 delle linee guida: se cambia una regola qui che rende falso quel riassunto, segnalarlo
+  all'utente perché aggiorni le linee guida.
+
+### Deroghe alle linee guida
+
+| § | Cosa si fa invece | Perché | Decisione | Approvata da |
+|---|---|---|---|---|
+| 3.2 | Nessun `<Nome>_Progettazione.md`: le decisioni sono in «Decisioni prese» di questo file | repo di sola configurazione, poche decisioni | — | Andrea Bruno |
+
 ## Decisioni prese (non rimetterle in discussione senza confermare con l'utente)
 
 - **Caddy** come unico punto d'ingresso: solo lui pubblica le porte 80/443.
@@ -28,8 +47,6 @@ Server dedicato configurato da zero, senza Virtualmin; ogni progetto è clonato 
 
 ## Convenzioni
 
-- Licenza MIT, copyright Andrea Bruno. README con badge shields.io. Testi in italiano.
-- Mai committare `.env` né segreti.
 - Versione immagine Caddy fissata in `docker-compose.yml` (mai `:latest`); prima di
   aggiornarla verificare l'ultima release su https://github.com/caddyserver/caddy/releases e
   che il tag `-alpine` esista su Docker Hub.
