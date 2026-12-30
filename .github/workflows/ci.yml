@@ -1,0 +1,53 @@
+# CI di agesci-campania-web-frontend (archetipo C: solo configurazione e script).
+# Non c'è il controllo "_comune.sh identico al frontend": questo repo è la fonte.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: shellcheck
+        # Immagine con versione fissata (mai :latest); legge .shellcheckrc del repo
+        run: docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:v0.12.0 -x scripts/*.sh
+      - name: Bit eseguibile committato
+        # Si controlla il modo registrato in git (100755), non quello del filesystem
+        run: |
+          esito=0
+          for f in scripts/installa.sh scripts/aggiorna.sh scripts/backup.sh; do
+            if [[ "$(git ls-files -s -- "$f")" != 100755\ * ]]; then
+              echo "::error file=$f::$f manca o non è committato con modo 100755"
+              esito=1
+            fi
+          done
+          exit "$esito"
+      - name: Compose valido
+        # ACME_EMAIL è vuota nel template e con `email` senza argomento Caddy rifiuta il
+        # Caddyfile: si usa un indirizzo fittizio, che serve solo alla validazione.
+        run: |
+          cp .env.template .env
+          sed -i 's/^ACME_EMAIL=$/ACME_EMAIL=ci@example.invalid/' .env
+          docker network create agesci-proxy
+          docker compose config --quiet
+      - name: Caddyfile valido
+        # Stessa immagine del compose; `run` non pubblica le porte
+        run: docker compose run --rm --no-deps -T caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Caddyfile formattato
+        # `caddy fmt --diff` esce con 1 se il file non è formattato; si controllano tutti i file
+        run: |
+          docker compose run --rm --no-deps -T caddy sh -c '
+            esito=0
+            for f in /etc/caddy/Caddyfile /etc/caddy/sites/*.caddy; do
+              echo "== $f"
+              caddy fmt --diff "$f" || esito=1
+            done
+            exit "$esito"
+          '
