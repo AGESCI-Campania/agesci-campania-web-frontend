@@ -70,3 +70,8 @@ Questo repo segue le linee guida delle piattaforme AGESCI Campania:
   scritte all'utente.
 - Non pubblicare porte di altri servizi su `0.0.0.0`.
 - Non rimuovere il volume `caddy_data` (contiene certificati e account ACME).
+
+## Dati privati
+
+Questi percorsi contengono dati privati. Mai `git add -f`, mai committarli, mai caricarne o
+incollarne il contenuto altrove: `note/`.
