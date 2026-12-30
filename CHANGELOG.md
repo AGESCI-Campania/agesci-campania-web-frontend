@@ -7,6 +7,10 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+## v1.1.0 — 2026-12-30
+
+Adeguamento alle linee guida comuni v1.0.
+
 ### Aggiunto
 
 - `scripts/backup.sh`: backup notturno del volume `caddy_data` (certificati e account ACME) e
@@ -27,6 +31,12 @@ di `.env.template` sono indicate esplicitamente.
   del backup di ogni progetto.
 - `CLAUDE.md` conforme alle linee guida comuni v1.0 (archetipo C, deroghe, fasi).
 - Caddyfile formattato con `caddy fmt`.
+
+### Corretto
+
+- `richiedi_comandi` in `_comune.sh` controlla subito l'accesso a Docker: chi lancia gli
+  script con un utente fuori dal gruppo `docker` riceve «eseguire come l'utente delle app»
+  invece di un falso «rete agesci-proxy mancante».
 
 ### Variabili nuove in `.env.template`
 

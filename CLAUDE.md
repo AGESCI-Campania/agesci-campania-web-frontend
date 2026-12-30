@@ -83,8 +83,8 @@ Se sono incompleti o contraddittori **fermati e chiedi**: non decidere da solo.
 | Fase | Contenuto | Stato |
 | --- | --- | --- |
 | F0 | Impianto: Caddy, rete `agesci-proxy`, script, unit systemd, contratto, siti in produzione | fatto (v1.0.0) |
-| F1 | Adeguamento alle linee guida v1.0: CI, `backup.sh` e timer, `docs/installazione.md`, `CHANGELOG.md`, contratto § 3 | in corso |
-| F2 | Prova completa sul server: aggiornamento, backup e ripristino di `caddy_data` | da fare |
+| F1 | Adeguamento alle linee guida v1.0: CI, `backup.sh` e timer, `docs/installazione.md`, `CHANGELOG.md`, contratto § 3 | fatto (v1.1.0) |
+| F2 | Prova completa sul server: aggiornamento e backup (fatti il 2026-12-30), ripristino di `caddy_data` | in corso |
 
 Aggiorna questa tabella e `CHANGELOG.md` alla fine di ogni fase.
 

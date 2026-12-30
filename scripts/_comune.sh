@@ -1,4 +1,4 @@
-# Funzioni condivise da installa.sh e aggiorna.sh — non eseguire direttamente.
+# Funzioni condivise dagli script del server (installa, aggiorna, backup) — non eseguire direttamente.
 # shellcheck shell=bash
 
 # shellcheck disable=SC2034  # usate dagli script che includono questo file
@@ -16,6 +16,15 @@ richiedi_comandi() {
 		command -v "$cmd" >/dev/null 2>&1 || errore "Comando richiesto non trovato: $cmd"
 	done
 	docker compose version >/dev/null 2>&1 || errore "Serve Docker Compose v2 (docker compose)"
+	# Prima di qualunque altro controllo: senza accesso al demone ogni comando docker fallisce
+	# e verrebbe scambiato per altro (es. «rete agesci-proxy mancante»)
+	local esito
+	if ! esito="$(docker info 2>&1 >/dev/null)"; then
+		if grep -qi 'permission denied' <<< "$esito"; then
+			errore "L'utente $(id -un) non può usare Docker: eseguire come l'utente delle app (es. sudo -iu agesci), che è nel gruppo docker."
+		fi
+		errore "Docker non risponde: controllare con systemctl status docker. ${esito}"
+	fi
 }
 
 # Valore di una variabile in .env (vuoto se assente)
