@@ -7,6 +7,9 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+- Prova completa sul server (fase F2): aggiornamento a v1.1.0, backup e ripristino di
+  `caddy_data` riusciti, senza nuove richieste di certificati a Let's Encrypt.
+
 ## v1.1.0 — 2026-12-30
 
 Adeguamento alle linee guida comuni v1.0.
