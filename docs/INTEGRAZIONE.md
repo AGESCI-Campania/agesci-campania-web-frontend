@@ -231,6 +231,12 @@ queste funzioni stampano il comando da far eseguire all'amministratore e lo scri
 1. Rifiuta di procedere se ci sono modifiche locali non committate (il server rispecchia git).
 2. `git pull --ff-only`, poi **ri-esegue se stesso** (`exec "$0" --dopo-pull`): il pull può
    aver cambiato lo script in esecuzione.
+
+   In alternativa, un progetto che pubblica release può passare al tag `vX.Y.Z` più recente
+   (`git fetch --tags` e `git checkout <tag>`, detached HEAD) invece di `git pull --ff-only`.
+   Lo script si esegue allora da una copia temporanea, perché il checkout lo sostituisce, e
+   dopo il checkout ricarica `_comune.sh` e `_<progetto>.sh`: altrimenti userebbe ancora le
+   funzioni della versione precedente, per esempio per le unit systemd.
 3. Segnala le variabili presenti in `.env.template` ma assenti in `.env` e si ferma.
 4. **Backup del database** prima di qualunque migrazione (in una cartella in `.gitignore`).
 5. `pull`/`build`, `up -d`, migrazioni, `collectstatic`, …
@@ -296,6 +302,6 @@ all'utente, non crearlo a mano.
 | frontend (questo repo) | — | — | — | 02:00 |
 | Sestante | `auth.agescicampania.net` | `sestante-server:9000` | 9000 | 03:30 |
 | Plancia | `plancia.agescicampania.net` | `plancia-nginx:80` | — | 02:30 |
-| Tana | `baseaiello.agescicampania.net` | `tana-nginx:80` | — | 02:30 |
+| Tana | `baseaiello.agescicampania.net` | `tana-nginx:80` | — | 03:00 |
 
 Aggiornare la tabella quando si aggiunge un progetto (stesso commit del file in `sites/`).

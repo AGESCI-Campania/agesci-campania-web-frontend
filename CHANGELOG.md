@@ -7,6 +7,20 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+### Cambiato
+
+- Contratto § 3, `scripts/aggiorna.sh`, punto 2: in alternativa a `git pull --ff-only`, un
+  progetto che pubblica release può passare al tag `vX.Y.Z` più recente (detached HEAD),
+  eseguendo lo script da una copia temporanea e ricaricando `_comune.sh` e `_<progetto>.sh`
+  dopo il checkout. È il modello già usato da Tana v1.0.16. `scripts/_comune.sh` non cambia.
+- Contratto § 6, registro: il backup di Tana passa dalle 02:30 alle 03:00.
+
+### Azioni per gli altri progetti
+
+Nessuna: è un'opzione in più.
+
+### Documentazione
+
 - `CLAUDE.md`: conforme alle linee guida v1.1 (nessuna azione da fare: le due azioni della
   v1.1 erano già applicate); controllo della versione delle linee guida a ogni nuovo sviluppo.
 - Prova completa sul server (fase F2): aggiornamento a v1.1.0, backup e ripristino di
