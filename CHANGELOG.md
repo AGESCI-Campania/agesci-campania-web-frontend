@@ -7,6 +7,8 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+## v1.2.0 — 2026-12-30
+
 ### Cambiato
 
 - Contratto § 3, `scripts/aggiorna.sh`, punto 2: in alternativa a `git pull --ff-only`, un
