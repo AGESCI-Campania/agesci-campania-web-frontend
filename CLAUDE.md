@@ -1,17 +1,13 @@
 # CLAUDE.md — agesci-campania-web-frontend
 
-Riferimento di continuità per Claude Code.
-
-## Cos'è
-
-Reverse proxy unico (Caddy in Docker) del server che ospita le piattaforme
-`*.agescicampania.net`: Sestante (SSO, Authentik), Plancia, nota spese, Tana e future.
-Server dedicato configurato da zero, senza Virtualmin; ogni progetto è clonato in
-`/opt/<nome-repo>`. Questo repo contiene solo configurazione, nessuna applicazione.
+Guida per Claude Code nel repo `AGESCI-Campania/agesci-campania-web-frontend`, il reverse
+proxy delle piattaforme. Leggila per intero prima di modificare il repo.
 
 ## Linee guida comuni
 
-Questo repo segue le linee guida delle piattaforme AGESCI Campania:
+Questo repo segue le linee guida delle piattaforme AGESCI Campania. Leggerle **per intero**
+prima di avviare il lavoro e ogni volta che si toccano struttura, script, deploy o rilascio
+(versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
 - **Linee guida: v1.0** — se la versione pubblicata è più recente, leggere le «Azioni per i
@@ -28,6 +24,22 @@ Questo repo segue le linee guida delle piattaforme AGESCI Campania:
 |---|---|---|---|---|
 | 3.2 | Nessun `<Nome>_Progettazione.md`: le decisioni sono in «Decisioni prese» di questo file | repo di sola configurazione, poche decisioni | — | Andrea Bruno |
 
+## Cos'è
+
+Reverse proxy unico (Caddy in Docker) del server che ospita le piattaforme
+`*.agescicampania.net`: Sestante (SSO, Authentik), Plancia, nota spese, Tana e future.
+Server dedicato configurato da zero, senza Virtualmin; ogni progetto è clonato in
+`/opt/<nome-repo>`. Questo repo contiene solo configurazione, nessuna applicazione.
+
+## Fonte di verità
+
+- **«Decisioni prese»** qui sotto: le scelte del progetto (non c'è una specifica separata, vedi
+  deroga § 3.2).
+- **`docs/INTEGRAZIONE.md`**: il contratto verso gli altri progetti. Prevale sulle linee guida;
+  chi lo cambia aggiorna anche il registro al § 6.
+
+Se sono incompleti o contraddittori **fermati e chiedi**: non decidere da solo.
+
 ## Decisioni prese (non rimetterle in discussione senza confermare con l'utente)
 
 - **Caddy** come unico punto d'ingresso: solo lui pubblica le porte 80/443.
@@ -37,13 +49,70 @@ Questo repo segue le linee guida delle piattaforme AGESCI Campania:
   `<progetto>-<servizio>`.
 - Gli nginx interni dei progetti restano, solo HTTP, e inoltrano `X-Forwarded-Proto` ricevuto
   da Caddy (non `$scheme`).
-- Ogni progetto (anche questo) ha `scripts/installa.sh` e `scripts/aggiorna.sh`.
+- Ogni progetto (anche questo) ha `scripts/installa.sh`, `scripts/aggiorna.sh` e
+  `scripts/backup.sh` con timer notturno.
+- `scripts/_comune.sh` è la **fonte** delle funzioni condivise: ogni progetto ne tiene una copia
+  identica (controllata nella sua CI) e mette le funzioni proprie in `scripts/_<progetto>.sh`.
+  Qui dentro vanno solo funzioni generiche; ogni modifica è un'azione per tutti i progetti
+  (annotarla nel `CHANGELOG.md`, sezione «Azioni per gli altri progetti»).
 - Avvio al boot: `restart: unless-stopped` su tutti i servizi **più** una unit systemd
   oneshot (`docker compose up -d --wait`, senza `ExecStop`) generata da
   `installa_servizio_systemd` in `scripts/_comune.sh`; le unit dei progetti hanno
   `Wants=`/`After=` su `agesci-campania-web-frontend.service`.
+- Backup di questo repo: volume `caddy_data` e `.env`, ogni notte alle 02:00
+  (`agesci-campania-web-frontend-backup.timer`, da `installa_timer_systemd`).
+- Versioni: tag `vX.Y.Z` su `main` con sezione nel `CHANGELOG.md`, **senza** GitHub Release;
+  il server si aggiorna con `git pull` (§ 12 delle linee guida, archetipo C).
 - `docs/INTEGRAZIONE.md` è il contratto verso gli altri progetti: se cambia una regola qui
   (rete, alias, header, script), aggiornarlo nello stesso commit.
+
+## Regole di lavoro (anti-confabulazione)
+
+- Verifica su file, documentazione o istanza reale prima di affermare; dichiara le inferenze
+  come tali.
+- Versioni di immagini e action: solo quelle verificate (release ufficiali, Docker Hub,
+  `gh api`), mai a memoria.
+- Davanti a un ostacolo (permessi, strumenti che falliscono, informazioni mancanti) fermati e
+  riferisci: niente scorciatoie autonome, niente risultati scritti a mano.
+- Non modificare altri repo dell'organizzazione (progetti, Sestante, linee guida): prepara i
+  contenuti e consegnali all'utente.
+- Testi, messaggi degli script e commenti in italiano (§ 4).
+
+## Stato e fasi
+
+| Fase | Contenuto | Stato |
+| --- | --- | --- |
+| F0 | Impianto: Caddy, rete `agesci-proxy`, script, unit systemd, contratto, siti in produzione | fatto (v1.0.0) |
+| F1 | Adeguamento alle linee guida v1.0: CI, `backup.sh` e timer, `docs/installazione.md`, `CHANGELOG.md`, contratto § 3 | in corso |
+| F2 | Prova completa sul server: aggiornamento, backup e ripristino di `caddy_data` | da fare |
+
+Aggiorna questa tabella e `CHANGELOG.md` alla fine di ogni fase.
+
+## Stack
+
+Caddy (immagine `docker.io/library/caddy:<versione>-alpine`, fissata in `docker-compose.yml`),
+Docker Compose v2, systemd, script bash. Nessun codice applicativo.
+
+## Layout
+
+```
+caddy/Caddyfile        opzioni globali (ACME) e snippet `comune`
+caddy/sites/*.caddy    un file per piattaforma
+scripts/               installa.sh, aggiorna.sh, backup.sh, _comune.sh (fonte per tutti i progetti)
+docs/                  INTEGRAZIONE.md (contratto), installazione.md
+.github/workflows/     ci.yml
+note/                  appunti privati, esclusi da git
+```
+
+## Comandi
+
+```bash
+# Validazione del Caddyfile (non pubblica porte: si può usare anche fuori dal server)
+docker compose run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+docker compose run --rm --no-deps caddy caddy fmt --diff /etc/caddy/Caddyfile
+# Script (se shellcheck non è installato: docker run --rm -v "$PWD:/mnt" -w /mnt koalaman/shellcheck:stable -x scripts/*.sh)
+shellcheck -x scripts/*.sh
+```
 
 ## Convenzioni
 
@@ -52,17 +121,31 @@ Questo repo segue le linee guida delle piattaforme AGESCI Campania:
   che il tag `-alpine` esista su Docker Hub.
 - Script bash: `set -euo pipefail`, funzioni condivise in `scripts/_comune.sh`, verificati con
   `shellcheck`, bit eseguibile committato.
-- Sintassi Caddyfile: indentazione con tab; validare con
-  `docker compose run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile`
-  e controllare che `caddy fmt --diff` non segnali differenze (altrimenti `validate` dà un WARN).
+- Sintassi Caddyfile: indentazione con tab; validare con il comando sopra e controllare che
+  `caddy fmt --diff` non segnali differenze (altrimenti `validate` dà un WARN).
 - `{$VAR:default}` in Caddy usa il default solo se la variabile **non è definita**: in `.env`
   le variabili opzionali vanno commentate, non lasciate vuote.
+
+## Server e deploy
+
+- Repo in `/opt/agesci-campania-web-frontend`, utente `agesci` senza sudo; unit
+  `agesci-campania-web-frontend.service` e `agesci-campania-web-frontend-backup.timer`.
+- Sul server solo `scripts/aggiorna.sh`, che fa `git pull`: **ogni commit su `main` va in
+  produzione** al prossimo aggiornamento, quindi va trattato come un rilascio.
+- `docs/installazione.md` e `.env.template` si aggiornano nello stesso commit di ogni modifica
+  a script, variabili, servizi o passi manuali.
 
 ## Aggiungere un sito
 
 1. `caddy/sites/<progetto>.caddy` con `import comune` e `reverse_proxy <alias>:<porta>`.
-2. Aggiornare la tabella "Registro progetti" in `docs/INTEGRAZIONE.md`.
-3. Commit + push; sul server `scripts/aggiorna.sh` (valida e ricarica senza downtime).
+2. Aggiornare la tabella "Registro progetti" in `docs/INTEGRAZIONE.md` (anche l'orario del backup).
+3. Validare (comandi sopra), commit + push: il sito va in produzione con il prossimo
+   `scripts/aggiorna.sh` sul server (valida e ricarica senza downtime).
+
+## Release
+
+Sezione in `CHANGELOG.md` (da «Non rilasciato» a `## vX.Y.Z — AAAA-MM-GG`), commit su `main`,
+CI verde, poi `git tag vX.Y.Z && git push origin vX.Y.Z`. Niente GitHub Release.
 
 ## Cosa NON fare
 
@@ -70,6 +153,8 @@ Questo repo segue le linee guida delle piattaforme AGESCI Campania:
   scritte all'utente.
 - Non pubblicare porte di altri servizi su `0.0.0.0`.
 - Non rimuovere il volume `caddy_data` (contiene certificati e account ACME).
+- Non committare `.env`, segreti o archivi di `backups/`.
+- Non aggiungere a `_comune.sh` funzioni specifiche di un progetto.
 
 ## Dati privati
 

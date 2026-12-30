@@ -1,0 +1,54 @@
+# Changelog
+
+Una sezione `## vX.Y.Z — AAAA-MM-GG` per versione, la più recente in alto. Le versioni sono
+tag git su `main`, senza GitHub Release: `scripts/aggiorna.sh` aggiorna il server con
+`git pull`, quindi ogni commit su `main` va in produzione appena lo si lancia. Le variabili nuove
+di `.env.template` sono indicate esplicitamente.
+
+## Non rilasciato
+
+### Aggiunto
+
+- `scripts/backup.sh`: backup notturno del volume `caddy_data` (certificati e account ACME) e
+  di `.env` in un unico archivio, con rotazione. Lo lancia il timer systemd
+  `agesci-campania-web-frontend-backup.timer` alle 02:00, installato da `installa.sh` e
+  `aggiorna.sh`.
+- `installa_timer_systemd` in `scripts/_comune.sh`: funzione generica per le attività
+  periodiche (timer systemd), utilizzabile da tutti i progetti.
+- CI su GitHub Actions: shellcheck, bit eseguibile degli script, `docker compose config`,
+  validazione e formattazione del Caddyfile.
+- `docs/installazione.md`: installazione, aggiornamento, backup e ripristino.
+- Siti `plancia.agescicampania.net` (Plancia) e `baseaiello.agescicampania.net` (Tana).
+
+### Cambiato
+
+- Contratto `docs/INTEGRAZIONE.md` § 3: `_comune.sh` è **obbligatorio** come copia identica,
+  controllata in CI; `backup.sh` con timer notturno è obbligatorio; registro con l'orario
+  del backup di ogni progetto.
+- `CLAUDE.md` conforme alle linee guida comuni v1.0 (archetipo C, deroghe, fasi).
+- Caddyfile formattato con `caddy fmt`.
+
+### Variabili nuove in `.env.template`
+
+- `BACKUP_DIR` (facoltativa, predefinita `backups`): cartella degli archivi di backup.
+- `BACKUP_GIORNI` (facoltativa, predefinita `14`): giorni di conservazione degli archivi.
+
+### Azioni per gli altri progetti
+
+- Ricopiare `scripts/_comune.sh` da questo repo e sostituire la propria funzione del timer
+  di backup con `installa_timer_systemd`.
+- Aggiungere in CI il confronto di `_comune.sh` con quello di questo repo (contratto § 3).
+
+## v1.0.0 — 2026-11-16
+
+Prima versione in produzione.
+
+- Reverse proxy Caddy per le piattaforme `*.agescicampania.net`, unico ingresso sulle porte
+  80/443, certificati solo Let's Encrypt.
+- Rete Docker condivisa `agesci-proxy` e sito di Sestante.
+- `scripts/installa.sh` e `scripts/aggiorna.sh` (validazione e reload senza downtime),
+  eseguibili dall'utente delle app senza sudo.
+- Avvio al boot con la unit systemd `agesci-campania-web-frontend.service`; funzione
+  `installa_servizio_systemd` per le unit dei progetti.
+- Contratto `docs/INTEGRAZIONE.md` per collegare gli altri progetti.
+- Dominio spostato da `agescicampania.org` a `agescicampania.net`.
