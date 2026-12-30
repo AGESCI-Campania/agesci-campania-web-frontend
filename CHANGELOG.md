@@ -35,6 +35,8 @@ di `.env.template` sono indicate esplicitamente.
 
 ### Azioni per gli altri progetti
 
+Prompt pronti per ogni repo: [`docs/azioni/v1.1.0.md`](docs/azioni/v1.1.0.md).
+
 - Ricopiare `scripts/_comune.sh` da questo repo e sostituire la propria funzione del timer
   di backup con `installa_timer_systemd`.
 - Aggiungere in CI il confronto di `_comune.sh` con quello di questo repo (contratto § 3).
