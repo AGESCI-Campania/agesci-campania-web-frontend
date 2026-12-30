@@ -1,5 +1,6 @@
 # agesci-campania-web-frontend
 
+![CI](https://img.shields.io/github/actions/workflow/status/AGESCI-Campania/agesci-campania-web-frontend/ci.yml?branch=main&label=CI)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Caddy](https://img.shields.io/badge/Caddy-2.11-1F88C0.svg)
 ![Let's Encrypt](https://img.shields.io/badge/TLS-Let's%20Encrypt-003A70.svg)
@@ -18,30 +19,24 @@ inoltra il traffico ai progetti (Sestante, Plancia, …) tramite la rete Docker 
 | `caddy/sites/*.caddy` | Un file per piattaforma |
 | `scripts/installa.sh` | Prima installazione: rete, `.env`, avvio, unit systemd |
 | `scripts/aggiorna.sh` | `git pull`, validazione, aggiornamento immagine, reload senza downtime |
+| `scripts/backup.sh` | Backup notturno di `caddy_data` (certificati) e `.env` |
+| `scripts/_comune.sh` | Funzioni condivise: **copia identica** in tutti i progetti |
+| `.github/workflows/ci.yml` | CI: shellcheck, bit eseguibili, compose, validazione e formato del Caddyfile |
 | `docs/INTEGRAZIONE.md` | **Regole per collegare un progetto** (da dare agli agenti degli altri repo) |
+| `docs/installazione.md` | Installazione, aggiornamento, backup e ripristino sul server |
+| `CHANGELOG.md` | Modifiche per versione |
 
 ## Installazione sul server
 
-Da eseguire per primo, prima di qualunque altro progetto:
+Da eseguire per primo, prima di qualunque altro progetto, come utente `agesci`:
 
 ```bash
 git clone https://github.com/AGESCI-Campania/agesci-campania-web-frontend.git /opt/agesci-campania-web-frontend
 /opt/agesci-campania-web-frontend/scripts/installa.sh
 ```
 
-Prerequisiti: Docker con Compose v2, systemd, utente root o con `sudo`, porte 80/tcp,
-443/tcp, 443/udp aperte, DNS dei sottodomini puntato al server.
-
-Lo script installa e abilita la unit systemd `agesci-campania-web-frontend.service`, che
-avvia Caddy al boot; le unit degli altri progetti partono dopo di essa
-(vedi [`docs/INTEGRAZIONE.md`](docs/INTEGRAZIONE.md) § 2.7). Stato:
-`systemctl status agesci-campania-web-frontend`.
-
-## Aggiornamento
-
-```bash
-/opt/agesci-campania-web-frontend/scripts/aggiorna.sh
-```
+Aggiornamento: `/opt/agesci-campania-web-frontend/scripts/aggiorna.sh`. Prerequisiti, unit
+systemd, backup e ripristino: [`docs/installazione.md`](docs/installazione.md).
 
 ## Collegare un nuovo progetto
 

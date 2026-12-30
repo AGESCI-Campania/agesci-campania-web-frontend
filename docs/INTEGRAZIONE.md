@@ -182,15 +182,32 @@ TimeoutStartSec=300
 Comandi utili: `systemctl status <nome-repo>`, `systemctl restart <nome-repo>` (riesegue
 `up -d --wait`), `systemctl list-dependencies --after <nome-repo>`.
 
-## 3. Script di installazione e aggiornamento (obbligatori)
+## 3. Script del server (obbligatori)
 
-Ogni progetto ha due script in `scripts/`, eseguiti sul server dalla root del repo
-(`/opt/<repo>`) dall'utente **`agesci`**: proprietario dei repo, nel gruppo `docker`,
-**senza sudo**. Gli script non devono quindi richiedere root (niente `sudo` diretto, niente
-scritture fuori dal repo); l'unica eccezione è la unit systemd, gestita da
-`installa_servizio_systemd`, che senza sudo stampa il comando da far eseguire
-all'amministratore e prosegue. Possono riusare le funzioni di `scripts/_comune.sh` di questo repo
-(copiandolo nel progetto: rete, `.env`, attesa healthcheck, controllo variabili nuove).
+Ogni progetto ha tre script in `scripts/`: `installa.sh`, `aggiorna.sh` e `backup.sh`. Sul
+server si eseguono dalla root del repo (`/opt/<repo>`) come utente **`agesci`**, che è
+proprietario dei repo, sta nel gruppo `docker` e **non ha sudo**. Gli script quindi non devono
+richiedere root: niente `sudo` diretto e niente scritture fuori dal repo. Fanno eccezione solo
+le unit systemd, gestite da `installa_servizio_systemd` e `installa_timer_systemd`: senza sudo,
+queste funzioni stampano il comando da far eseguire all'amministratore e lo script prosegue.
+
+### `scripts/_comune.sh` — funzioni condivise
+
+- Ogni progetto **deve** avere in `scripts/_comune.sh` una **copia identica** del file di
+  questo repo. Contiene rete, `.env`, attesa degli healthcheck, controllo delle variabili
+  nuove e unit e timer systemd.
+- Non si modifica mai nel progetto. Per aggiornarlo lo si ricopia da qui:
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/scripts/_comune.sh -o scripts/_comune.sh
+  ```
+  Se serve una funzione nuova per tutti, la si propone in questo repo.
+- Le funzioni del singolo progetto stanno in `scripts/_<progetto>.sh`, caricato dopo
+  `_comune.sh`.
+- La CI del progetto confronta il file con quello di questo repo e fallisce se è diverso:
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-web-frontend/main/scripts/_comune.sh -o /tmp/_comune.sh
+  diff -u /tmp/_comune.sh scripts/_comune.sh
+  ```
 
 ### `scripts/installa.sh` — prima installazione
 
@@ -218,11 +235,31 @@ all'amministratore e prosegue. Possono riusare le funzioni di `scripts/_comune.s
 4. **Backup del database** prima di qualunque migrazione (in una cartella in `.gitignore`).
 5. `pull`/`build`, `up -d`, migrazioni, `collectstatic`, …
 6. Attende `healthy`; in caso di errore indica come consultare i log.
-7. Richiama `installa_servizio_systemd` (idempotente: installa la unit se manca, la
-   aggiorna se è cambiata).
+7. Richiama `installa_servizio_systemd` e `installa_timer_systemd` del backup (idempotenti:
+   installano la unit se manca, la aggiornano se è cambiata).
 
-Entrambi: idempotenti dove possibile, `shellcheck` senza errori, eseguibili (`chmod +x`,
-committati con il bit eseguibile).
+### `scripts/backup.sh` — backup notturno
+
+1. Crea **un solo archivio** `<repo>-AAAAMMGG-HHMMSS.tar.gz` con tutto ciò che serve per
+   ripristinare il progetto e che git non contiene: dump del database, `.env` (contiene le chiavi
+   senza cui il dump non basta), file caricati, volumi con dati.
+2. Lo salva nella cartella `BACKUP_DIR`, `backups/` se non è impostata, esclusa da git.
+3. Cancella i propri archivi più vecchi di `BACKUP_GIORNI` giorni, 14 se non è impostata. Le
+   due variabili stanno in `.env.template`, commentate.
+4. Scrive l'archivio con un nome nascosto (`.<nome>.parziale`) e lo rinomina solo alla fine:
+   chi sincronizza la cartella non vede mai un archivio a metà. Usa `umask 027`.
+5. Lo lancia ogni notte un timer systemd installato da `installa.sh` e da `aggiorna.sh`:
+   ```bash
+   installa_timer_systemd "<repo>-backup" "backup di <Progetto>" "*-*-* <hh:mm>" scripts/backup.sh "$UNIT_PROXY"
+   ```
+   Usare un orario diverso da quello degli altri progetti (vedi il registro al § 6). La
+   funzione è in `_comune.sh` dalla v1.1.0 di questo repo: chi ne ha una propria in
+   `_<progetto>.sh` la sostituisce con questa.
+6. Il ripristino si descrive in `docs/installazione.md` del progetto e si prova almeno una
+   volta prima della produzione.
+
+Tutti gli script devono essere idempotenti dove possibile, passare `shellcheck` senza errori
+ed essere eseguibili (`chmod +x`, committati con il bit eseguibile).
 
 ## 4. Procedura di messa in produzione di un progetto
 
@@ -247,15 +284,18 @@ all'utente, non crearlo a mano.
 - [ ] `healthcheck` sui servizi nel compose
 - [ ] `restart: unless-stopped` su **tutti** i servizi del compose
 - [ ] unit systemd installata da `installa_servizio_systemd` con dipendenza da `$UNIT_PROXY`
-- [ ] `scripts/installa.sh` e `scripts/aggiorna.sh` conformi al § 3
+- [ ] `scripts/installa.sh`, `scripts/aggiorna.sh` e `scripts/backup.sh` conformi al § 3
+- [ ] `scripts/_comune.sh` identico a quello di questo repo, controllato in CI; funzioni proprie in `scripts/_<progetto>.sh`
+- [ ] timer del backup installato da `installa_timer_systemd`, orario annotato nel registro (§ 6)
 - [ ] blocco `caddy/sites/<progetto>.caddy` preparato e consegnato all'utente
 
 ## 6. Registro progetti
 
-| Progetto | Sottodominio | Alias su `agesci-proxy` | Porta debug su 127.0.0.1 |
-|---|---|---|---|
-| Sestante | `auth.agescicampania.net` | `sestante-server:9000` | 9000 |
-| Plancia | `plancia.agescicampania.net` | `plancia-nginx:80` | — |
-| Tana | `baseaiello.agescicampania.net` | `tana-nginx:80` | — |
+| Progetto | Sottodominio | Alias su `agesci-proxy` | Porta debug su 127.0.0.1 | Backup |
+|---|---|---|---|---|
+| frontend (questo repo) | — | — | — | 02:00 |
+| Sestante | `auth.agescicampania.net` | `sestante-server:9000` | 9000 | 03:30 |
+| Plancia | `plancia.agescicampania.net` | `plancia-nginx:80` | — | 02:30 |
+| Tana | `baseaiello.agescicampania.net` | `tana-nginx:80` | — | 02:30 |
 
 Aggiornare la tabella quando si aggiunge un progetto (stesso commit del file in `sites/`).

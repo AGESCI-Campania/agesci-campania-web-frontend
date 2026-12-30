@@ -34,5 +34,8 @@ docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile --adapte
 
 # Installa la unit se manca (server installati prima della sua introduzione) o la aggiorna
 installa_servizio_systemd "${UNIT_PROXY%.service}"
+# Backup notturno (scripts/backup.sh)
+installa_timer_systemd agesci-campania-web-frontend-backup "backup del reverse proxy" "*-*-* 02:00" \
+	scripts/backup.sh "$UNIT_PROXY"
 
 info "Aggiornamento completato. Log: docker compose logs -f caddy"

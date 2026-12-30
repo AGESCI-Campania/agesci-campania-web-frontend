@@ -1,6 +1,9 @@
 # Segreti — non committare mai
 .env
 
+# Archivi di scripts/backup.sh (chiavi private e .env)
+/backups/
+
 # OS / editor
 .DS_Store
 .idea/

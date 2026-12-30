@@ -43,6 +43,10 @@ attendi_salute 60 caddy
 # --- Avvio automatico al boot ---
 installa_servizio_systemd "${UNIT_PROXY%.service}"
 
+# --- Backup notturno ---
+installa_timer_systemd agesci-campania-web-frontend-backup "backup del reverse proxy" "*-*-* 02:00" \
+	scripts/backup.sh "$UNIT_PROXY"
+
 cat <<EOF
 
 Caddy è attivo. Promemoria:
