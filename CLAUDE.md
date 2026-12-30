@@ -10,8 +10,16 @@ prima di avviare il lavoro e ogni volta che si toccano struttura, script, deploy
 (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v1.0** — se la versione pubblicata è più recente, leggere le «Azioni per i
+- **Linee guida: v1.1** — se la versione pubblicata è più recente, leggere le «Azioni per i
   progetti» nel suo `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
+- **All'inizio di ogni nuovo sviluppo**, prima di modificare il repo, controllare:
+  - qual è l'ultima versione delle linee guida, con
+    `gh release list -R AGESCI-Campania/agesci-campania-linee-guida --limit 1` o dalla riga
+    «Versione» dell'URL raw qui sopra;
+  - che il repo rispetti le «Azioni per i progetti» di ogni versione successiva a quella
+    dichiarata qui.
+
+  Riferire all'utente la versione trovata e cosa non è conforme, poi procedere.
 - **Archetipo**: C (servizio configurato: Caddy). Le sezioni su Django (§ 6) e interfaccia (§ 7)
   non si applicano.
 - Questo repo **è proprietario** del contratto `docs/INTEGRAZIONE.md`, richiamato al § 0.2 e al

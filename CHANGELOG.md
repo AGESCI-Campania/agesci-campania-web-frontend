@@ -7,6 +7,8 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+- `CLAUDE.md`: conforme alle linee guida v1.1 (nessuna azione da fare: le due azioni della
+  v1.1 erano già applicate); controllo della versione delle linee guida a ogni nuovo sviluppo.
 - Prova completa sul server (fase F2): aggiornamento a v1.1.0, backup e ripristino di
   `caddy_data` riusciti, senza nuove richieste di certificati a Let's Encrypt.
 
