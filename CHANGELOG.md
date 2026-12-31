@@ -7,6 +7,8 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+## v1.3.0 — 2026-12-31
+
 ### Cambiato
 
 - `caddy/sites/sestante.caddy`: su `auth.agescicampania.net`, `GET`/`HEAD /` senza il cookie
@@ -26,6 +28,10 @@ di `.env.template` sono indicate esplicitamente.
   fatto l'accesso.
 - Sestante: anche la pagina `piattaforme.html` deve essere già in produzione prima di aggiornare
   questo repo sul server, altrimenti `/` dà 404 a chi ha la sessione.
+
+### Documentazione
+
+- `CLAUDE.md` conforme alle linee guida v1.2 (per l'archetipo C nessuna azione).
 
 ## v1.2.0 — 2026-12-30
 
