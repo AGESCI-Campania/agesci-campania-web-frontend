@@ -155,6 +155,14 @@ shellcheck -x scripts/*.sh
 Sezione in `CHANGELOG.md` (da «Non rilasciato» a `## vX.Y.Z — AAAA-MM-GG`), commit su `main`,
 CI verde, poi `git tag vX.Y.Z && git push origin vX.Y.Z`. Niente GitHub Release.
 
+## Segnalazioni
+
+- Le issue si aprono con `gh issue create --project "Segnalazioni AGESCI Campania"` e
+  un'etichetta tra `bug`, `richiesta` e `sicurezza` (serve lo scope `project` nel token di
+  `gh`: `gh auth refresh -s project`).
+- Il repo è pubblico: mai dati personali nelle issue.
+- Le vulnerabilità si segnalano solo in privato, dalla scheda Security del repo, mai in una issue.
+
 ## Cosa NON fare
 
 - Non modificare direttamente i repo degli altri progetti (es. Plancia): fornire istruzioni
