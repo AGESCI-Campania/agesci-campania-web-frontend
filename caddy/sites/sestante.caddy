@@ -2,5 +2,20 @@
 # Repo: https://github.com/AGESCI-Campania/sestante
 auth.agescicampania.net {
 	import comune
-	reverse_proxy sestante-server:9000
+
+	# Home pubblica su `/`, solo per chi non ha la sessione di Sestante. Con il cookie, `/` resta
+	# di Authentik: ci passa chi ha appena fatto l'accesso, per arrivare all'elenco delle piattaforme.
+	@home {
+		method GET HEAD
+		path /
+		not header Cookie *authentik_session=*
+	}
+	handle @home {
+		rewrite * /static/dist/assets/agesci/home.html
+		header >Cache-Control "no-store"
+		reverse_proxy sestante-server:9000
+	}
+	handle {
+		reverse_proxy sestante-server:9000
+	}
 }

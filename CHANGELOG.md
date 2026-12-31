@@ -7,6 +7,19 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+### Cambiato
+
+- `caddy/sites/sestante.caddy`: su `auth.agescicampania.net`, `GET`/`HEAD /` senza il cookie
+  `authentik_session` mostra la home pubblica di Sestante
+  (`/static/dist/assets/agesci/home.html`, `Cache-Control: no-store`); con la sessione `/` resta
+  di Authentik. Provata con Caddy 2.11.9 e Authentik 2026.8.5.
+
+### Azioni per gli altri progetti
+
+- Sestante: la pagina `home.html` deve essere già in produzione (`scripts/aggiorna.sh` di
+  Sestante) **prima** di aggiornare questo repo sul server, altrimenti `/` dà 404 a chi non ha
+  fatto l'accesso.
+
 ## v1.2.0 — 2026-12-30
 
 ### Cambiato
