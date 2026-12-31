@@ -3,8 +3,8 @@
 auth.agescicampania.net {
 	import comune
 
-	# Home pubblica su `/`, solo per chi non ha la sessione di Sestante. Con il cookie, `/` resta
-	# di Authentik: ci passa chi ha appena fatto l'accesso, per arrivare all'elenco delle piattaforme.
+	# Home pubblica su `/`, solo per chi non ha la sessione di Sestante. Con il cookie, `/` è
+	# l'elenco delle piattaforme (`@piattaforme` qui sotto).
 	@home {
 		method GET HEAD
 		path /
@@ -12,6 +12,18 @@ auth.agescicampania.net {
 	}
 	handle @home {
 		rewrite * /static/dist/assets/agesci/home.html
+		header >Cache-Control "no-store"
+		reverse_proxy sestante-server:9000
+	}
+	# Con la sessione, `/` è l'elenco delle piattaforme: ci passa anche chi ha appena fatto l'accesso.
+	# Se la sessione è scaduta, è la pagina stessa a mandare all'accesso.
+	@piattaforme {
+		method GET HEAD
+		path /
+		header Cookie *authentik_session=*
+	}
+	handle @piattaforme {
+		rewrite * /static/dist/assets/agesci/piattaforme.html
 		header >Cache-Control "no-store"
 		reverse_proxy sestante-server:9000
 	}
