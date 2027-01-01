@@ -13,6 +13,7 @@ di `.env.template` sono indicate esplicitamente.
   una issue (linee guida v2.1, § 16 punto 9), non le consegna più all'utente (Refs #6).
 - `CLAUDE.md` conforme alle linee guida v2.3: sezione «Issue» aggiornata (colonne della board,
   § 16 punto 11) (Refs #7).
+- `CLAUDE.md` conforme alle linee guida v2.4 (per l'archetipo C nessuna azione) (Refs #8).
 
 ## v1.5.0 — 2027-01-01
 
