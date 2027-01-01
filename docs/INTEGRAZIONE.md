@@ -133,8 +133,9 @@ plancia.agescicampania.net {
 - `import comune` è obbligatorio (compressione, HSTS, registro degli accessi in JSON nel file
   `/var/log/caddy/accessi.log` del proxy, conservato 180 giorni).
 - Il nome dopo `reverse_proxy` è l'alias del § 2.1, con la porta interna del container.
-- **Un agente che lavora nel repo di un progetto non modifica questo repo**: prepara il
-  contenuto del file e lo propone all'utente (o apre una PR qui se l'utente lo chiede).
+- **Un agente che lavora nel repo di un progetto non modifica questo repo**: chiede la modifica
+  con una issue qui (`gh issue create -R AGESCI-Campania/agesci-campania-web-frontend`, linee
+  guida § 16 punto 9), con il contenuto del file già pronto e il modo di verificarlo.
 - Il file va aggiunto e deployato (`scripts/aggiorna.sh` di questo repo) **dopo** che il
   container del progetto è attivo sulla rete e il DNS punta al server.
 
@@ -294,7 +295,7 @@ all'utente, non crearlo a mano.
 - [ ] `scripts/installa.sh`, `scripts/aggiorna.sh` e `scripts/backup.sh` conformi al § 3
 - [ ] `scripts/_comune.sh` identico a quello di questo repo, controllato in CI; funzioni proprie in `scripts/_<progetto>.sh`
 - [ ] timer del backup installato da `installa_timer_systemd`, orario annotato nel registro (§ 6)
-- [ ] blocco `caddy/sites/<progetto>.caddy` preparato e consegnato all'utente
+- [ ] blocco `caddy/sites/<progetto>.caddy` chiesto con una issue in questo repo
 
 ## 6. Registro progetti
 

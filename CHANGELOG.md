@@ -7,6 +7,11 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+### Documentazione
+
+- Contratto § 2.6 e checklist del § 5: un altro progetto chiede le modifiche a questo repo con
+  una issue (linee guida v2.1, § 16 punto 9), non le consegna più all'utente (Refs #6).
+
 ## v1.5.0 — 2027-01-01
 
 ### Cambiato
