@@ -7,6 +7,16 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+### Aggiunto
+
+- `caddy/sites/timone.caddy`: Timone su `segreteria.agescicampania.net` (alias `timone-nginx:80`) e
+  la sua riga nel registro del contratto § 6, con backup alle 04:00.
+
+### Azioni per gli altri progetti
+
+- Timone: va installato sul server **prima** di aggiornare questo repo, altrimenti
+  `segreteria.agescicampania.net` risponde 502.
+
 ### Documentazione
 
 - `CLAUDE.md` conforme alle linee guida v1.4 (v1.3 e v1.4: per l'archetipo C nessuna azione).

@@ -1,0 +1,6 @@
+# Timone — Amministrazione di AGESCI Regione Campania
+# Repo: https://github.com/AGESCI-Campania/timone
+segreteria.agescicampania.net {
+	import comune
+	reverse_proxy timone-nginx:80
+}

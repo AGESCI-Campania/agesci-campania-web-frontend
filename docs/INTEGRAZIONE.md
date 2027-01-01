@@ -303,5 +303,6 @@ all'utente, non crearlo a mano.
 | Sestante | `auth.agescicampania.net` | `sestante-server:9000` | 9000 | 03:30 |
 | Plancia | `plancia.agescicampania.net` | `plancia-nginx:80` | — | 02:30 |
 | Tana | `baseaiello.agescicampania.net` | `tana-nginx:80` | — | 03:00 |
+| Timone | `segreteria.agescicampania.net` | `timone-nginx:80` | — | 04:00 |
 
 Aggiornare la tabella quando si aggiunge un progetto (stesso commit del file in `sites/`).
