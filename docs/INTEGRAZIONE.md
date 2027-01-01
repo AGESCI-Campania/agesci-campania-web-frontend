@@ -130,7 +130,8 @@ plancia.agescicampania.net {
 }
 ```
 
-- `import comune` è obbligatorio (compressione, HSTS, log JSON su stdout).
+- `import comune` è obbligatorio (compressione, HSTS, registro degli accessi in JSON nel file
+  `/var/log/caddy/accessi.log` del proxy, conservato 180 giorni).
 - Il nome dopo `reverse_proxy` è l'alias del § 2.1, con la porta interna del container.
 - **Un agente che lavora nel repo di un progetto non modifica questo repo**: prepara il
   contenuto del file e lo propone all'utente (o apre una PR qui se l'utente lo chiede).

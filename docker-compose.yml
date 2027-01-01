@@ -15,6 +15,13 @@ services:
       - ./caddy:/etc/caddy:ro
       - caddy_data:/data      # certificati Let's Encrypt e chiavi ACME — da includere nei backup
       - caddy_config:/config
+      - caddy_log:/var/log/caddy   # registro degli accessi, 180 giorni — escluso dai backup
+    # Log del container (avvio, certificati, errori): limitati, perché possono contenere IP
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - agesci-proxy
     healthcheck:
@@ -33,3 +40,4 @@ networks:
 volumes:
   caddy_data:
   caddy_config:
+  caddy_log:

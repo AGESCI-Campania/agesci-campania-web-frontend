@@ -42,8 +42,14 @@ Per controllare:
 ```bash
 systemctl status agesci-campania-web-frontend
 systemctl list-timers agesci-campania-web-frontend-backup.timer
-docker compose logs -f caddy
+docker compose logs -f caddy                                   # avvio, certificati, errori
+docker compose exec caddy tail -f /var/log/caddy/accessi.log   # registro degli accessi
 ```
+
+Il registro degli accessi sta nel volume `caddy_log`: un file al giorno (ruotato a mezzanotte,
+ora del container, o oltre 50 MiB), compresso e cancellato da Caddy dopo 180 giorni. Contiene
+gli indirizzi IP di chi visita, per questo **non** va nei backup. I log del container
+(`docker compose logs`) sono limitati a 3 file da 10 MB.
 
 ### Variabili di `.env`
 

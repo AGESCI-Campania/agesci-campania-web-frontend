@@ -67,6 +67,9 @@ Se sono incompleti o contraddittori **fermati e chiedi**: non decidere da solo.
   oneshot (`docker compose up -d --wait`, senza `ExecStop`) generata da
   `installa_servizio_systemd` in `scripts/_comune.sh`; le unit dei progetti hanno
   `Wants=`/`After=` su `agesci-campania-web-frontend.service`.
+- Registro degli accessi di tutti i siti (snippet `comune`) nel volume `caddy_log`, conservato
+  **180 giorni** (informativa privacy delle piattaforme) ed escluso dai backup; log del container
+  limitati a 3 file da 10 MB.
 - Backup di questo repo: volume `caddy_data` e `.env`, ogni notte alle 02:00
   (`agesci-campania-web-frontend-backup.timer`, da `installa_timer_systemd`).
 - Versioni: tag `vX.Y.Z` su `main` con sezione nel `CHANGELOG.md`, **senza** GitHub Release;

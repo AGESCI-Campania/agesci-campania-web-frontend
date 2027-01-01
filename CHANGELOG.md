@@ -7,6 +7,19 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+## v1.5.0 — 2027-01-01
+
+### Cambiato
+
+- Registro degli accessi (snippet `comune`, tutti i siti): da `stdout` al file
+  `/var/log/caddy/accessi.log` nel nuovo volume `caddy_log`, ruotato ogni giorno e cancellato dopo
+  180 giorni; gli accessi non si leggono più con `docker compose logs`. Log del container limitati
+  a 3 file da 10 MB. Contratto § 2.6 (`import comune`) aggiornato. Chiesto da Tana (Refs #4).
+
+### Azioni per gli altri progetti
+
+- Nessuna. Tana verifica la conservazione a 180 giorni dopo la messa in produzione.
+
 ### Documentazione
 
 - `CLAUDE.md` conforme alle linee guida v2.2: sezione «Issue» aggiornata (chiusura della issue,
