@@ -7,6 +7,8 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+## v1.4.0 — 2027-01-01
+
 ### Aggiunto
 
 - `caddy/sites/timone.caddy`: Timone su `segreteria.agescicampania.net` (alias `timone-nginx:80`) e
