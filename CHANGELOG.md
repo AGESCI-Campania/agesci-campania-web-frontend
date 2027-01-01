@@ -7,6 +7,10 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+### Documentazione
+
+- `CLAUDE.md` conforme alle linee guida v1.4 (v1.3 e v1.4: per l'archetipo C nessuna azione).
+
 ## v1.3.0 — 2026-12-31
 
 ### Cambiato
