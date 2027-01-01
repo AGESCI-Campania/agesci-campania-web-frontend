@@ -10,7 +10,7 @@ prima di avviare il lavoro e ogni volta che si toccano struttura, script, deploy
 (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v1.4** — se la versione pubblicata è più recente, leggere le «Azioni per i
+- **Linee guida: v2.0** — se la versione pubblicata è più recente, leggere le «Azioni per i
   progetti» nel suo `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
 - **All'inizio di ogni nuovo sviluppo**, prima di modificare il repo, controllare:
   - qual è l'ultima versione delle linee guida, con
@@ -155,13 +155,18 @@ shellcheck -x scripts/*.sh
 Sezione in `CHANGELOG.md` (da «Non rilasciato» a `## vX.Y.Z — AAAA-MM-GG`), commit su `main`,
 CI verde, poi `git tag vX.Y.Z && git push origin vX.Y.Z`. Niente GitHub Release.
 
-## Segnalazioni
+## Issue (linee guida § 16)
 
-- Le issue si aprono con `gh issue create --project "Segnalazioni AGESCI Campania"` e
-  un'etichetta tra `bug`, `richiesta` e `sicurezza` (serve lo scope `project` nel token di
-  `gh`: `gh auth refresh -s project`).
-- Il repo è pubblico: mai dati personali nelle issue.
-- Le vulnerabilità si segnalano solo in privato, dalla scheda Security del repo, mai in una issue.
+Obbligatorio dalla messa in produzione, facoltativo prima.
+
+- Una issue per ogni richiesta di modifica o correzione, anche fatta in chat, **prima** di scrivere
+  codice e senza chiedere conferma; se esiste già, usa quella:
+  `gh issue create --project "Segnalazioni AGESCI Campania" --label <bug|richiesta>`, più
+  `sicurezza` se serve.
+- Le issue sono pubbliche: mai dati personali. Vulnerabilità solo in privato, dalla scheda Security.
+- Nei commit `Refs #n`, mai `Fixes #n` o `Closes #n`.
+- Si chiude dopo il rilascio e la verifica di chi l'ha chiesta, con un commento: cosa è cambiato e
+  in quale versione.
 
 ## Cosa NON fare
 

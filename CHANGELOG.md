@@ -10,6 +10,8 @@ di `.env.template` sono indicate esplicitamente.
 ### Documentazione
 
 - `CLAUDE.md` conforme alle linee guida v1.4 (v1.3 e v1.4: per l'archetipo C nessuna azione).
+- `CLAUDE.md` conforme alle linee guida v2.0: la sezione «Issue» del modello (§ 16) prende il
+  posto della regola sulle segnalazioni.
 
 ## v1.3.0 — 2026-12-31
 
