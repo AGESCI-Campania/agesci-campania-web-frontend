@@ -10,7 +10,7 @@ prima di avviare il lavoro e ogni volta che si toccano struttura, script, deploy
 (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v2.1** — se la versione pubblicata è più recente, leggere le «Azioni per i
+- **Linee guida: v2.2** — se la versione pubblicata è più recente, leggere le «Azioni per i
   progetti» nel suo `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
 - **All'inizio di ogni nuovo sviluppo**, prima di modificare il repo, controllare:
   - qual è l'ultima versione delle linee guida, con
@@ -167,7 +167,8 @@ sempre.
 - Le issue sono pubbliche: mai dati personali. Vulnerabilità solo in privato, dalla scheda Security.
 - Nei commit `Refs #n`, mai `Fixes #n` o `Closes #n`.
 - Si chiude dopo il rilascio e la verifica di chi l'ha chiesta, con un commento: cosa è cambiato e
-  in quale versione.
+  in quale versione. La chiudi tu, se la modifica è in questo repo, dopo la conferma di chi l'ha
+  chiesta; se cambia solo la documentazione, appena pubblicata.
 - Quando l'utente chiede di leggere le issue: `gh issue list`, poi `gh issue view <n> --comments`;
   riassumile con una proposta di priorità e lavora a quelle che sceglie.
 - Per chiedere una modifica a un altro progetto apri una issue nel suo repo

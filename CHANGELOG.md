@@ -7,6 +7,11 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+### Documentazione
+
+- `CLAUDE.md` conforme alle linee guida v2.2: sezione «Issue» aggiornata (chiusura della issue,
+  § 16 punto 5) (Refs #5).
+
 ## v1.4.0 — 2027-01-01
 
 ### Aggiunto
