@@ -1,0 +1,27 @@
+# Dependabot: apre una pull request quando escono nuove versioni dell'immagine di Caddy
+# (docker-compose.yml) o delle action della CI. La CI della pull request valida il Caddyfile con
+# la nuova immagine; dopo l'unione si rilascia come sempre (CHANGELOG, tag, scripts/aggiorna.sh).
+# Non vede le immagini usate dentro i `run:` della CI (es. koalaman/shellcheck): quelle a mano.
+version: 2
+updates:
+  - package-ecosystem: docker-compose
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Rome
+    labels: ["richiesta"]
+    commit-message:
+      prefix: "build"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Rome
+    labels: ["richiesta"]
+    commit-message:
+      prefix: "ci"

@@ -7,6 +7,11 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+### Aggiunto
+
+- `.github/dependabot.yml`: ogni lunedì Dependabot apre una pull request se escono nuove versioni
+  dell'immagine di Caddy (`docker-compose.yml`) o delle action della CI (Refs #9).
+
 ### Documentazione
 
 - Contratto § 2.6 e checklist del § 5: un altro progetto chiede le modifiche a questo repo con

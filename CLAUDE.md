@@ -129,7 +129,9 @@ shellcheck -x scripts/*.sh
 
 - Versione immagine Caddy fissata in `docker-compose.yml` (mai `:latest`); prima di
   aggiornarla verificare l'ultima release su https://github.com/caddyserver/caddy/releases e
-  che il tag `-alpine` esista su Docker Hub.
+  che il tag `-alpine` esista su Docker Hub. Le nuove versioni le propone Dependabot
+  (`.github/dependabot.yml`) con una pull request: leggere le note di rilascio, CI verde, poi
+  unione e rilascio come sempre.
 - Script bash: `set -euo pipefail`, funzioni condivise in `scripts/_comune.sh`, verificati con
   `shellcheck`, bit eseguibile committato.
 - Sintassi Caddyfile: indentazione con tab; validare con il comando sopra e controllare che

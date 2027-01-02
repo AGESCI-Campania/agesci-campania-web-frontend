@@ -22,6 +22,7 @@ inoltra il traffico ai progetti (Sestante, Plancia, …) tramite la rete Docker 
 | `scripts/backup.sh` | Backup notturno di `caddy_data` (certificati) e `.env` |
 | `scripts/_comune.sh` | Funzioni condivise: **copia identica** in tutti i progetti |
 | `.github/workflows/ci.yml` | CI: shellcheck, bit eseguibili, compose, validazione e formato del Caddyfile |
+| `.github/dependabot.yml` | Pull request automatiche per nuove versioni dell'immagine di Caddy e delle action |
 | `docs/INTEGRAZIONE.md` | **Regole per collegare un progetto** (da dare agli agenti degli altri repo) |
 | `docs/installazione.md` | Installazione, aggiornamento, backup e ripristino sul server |
 | `CHANGELOG.md` | Modifiche per versione |
