@@ -7,6 +7,8 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+## v1.6.0 — 2027-01-02
+
 ### Aggiunto
 
 - `.github/dependabot.yml`: ogni lunedì Dependabot apre una pull request se escono nuove versioni
@@ -20,6 +22,10 @@ di `.env.template` sono indicate esplicitamente.
   § 16 punto 11) (Refs #7).
 - `CLAUDE.md` conforme alle linee guida v2.4 (per l'archetipo C nessuna azione) (Refs #8).
 - `CLAUDE.md` conforme alle linee guida v2.5 (per il frontend nessuna azione) (Refs #10).
+
+### Azioni per gli altri progetti
+
+- Nessuna.
 
 ## v1.5.0 — 2027-01-01
 
