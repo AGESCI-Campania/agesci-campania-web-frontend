@@ -7,6 +7,10 @@ di `.env.template` sono indicate esplicitamente.
 
 ## Non rilasciato
 
+### Documentazione
+
+- `CLAUDE.md` e badge del `README.md`: linee guida v2.6, nessuna azione per questo repo (Refs #11).
+
 ## v1.6.0 — 2027-01-02
 
 ### Aggiunto

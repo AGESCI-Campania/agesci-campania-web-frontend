@@ -5,6 +5,7 @@
 ![Caddy](https://img.shields.io/badge/Caddy-2.11-1F88C0.svg)
 ![Let's Encrypt](https://img.shields.io/badge/TLS-Let's%20Encrypt-003A70.svg)
 ![Docker Compose](https://img.shields.io/badge/deploy-Docker%20Compose-2496ED.svg)
+[![Linee guida](https://img.shields.io/badge/linee%20guida-v2.6-6F2C91.svg)](https://github.com/AGESCI-Campania/agesci-campania-linee-guida)
 
 Reverse proxy unico ([Caddy](https://caddyserver.com)) per le piattaforme web di AGESCI
 Campania su `*.agescicampania.net`: termina HTTPS con certificati Let's Encrypt automatici e

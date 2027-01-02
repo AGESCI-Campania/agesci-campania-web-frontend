@@ -10,7 +10,7 @@ prima di avviare il lavoro e ogni volta che si toccano struttura, script, deploy
 (versione sempre aggiornata):
 <https://raw.githubusercontent.com/AGESCI-Campania/agesci-campania-linee-guida/main/docs/LINEE-GUIDA.md>
 
-- **Linee guida: v2.5** — se la versione pubblicata è più recente, leggere le «Azioni per i
+- **Linee guida: v2.6** — se la versione pubblicata è più recente, leggere le «Azioni per i
   progetti» nel suo `CHANGELOG.md` e segnalarle all'utente; non applicarle senza conferma.
 - **All'inizio di ogni nuovo sviluppo**, prima di modificare il repo, controllare:
   - qual è l'ultima versione delle linee guida, con
