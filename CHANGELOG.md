@@ -19,6 +19,7 @@ di `.env.template` sono indicate esplicitamente.
 - `CLAUDE.md` conforme alle linee guida v2.3: sezione «Issue» aggiornata (colonne della board,
   § 16 punto 11) (Refs #7).
 - `CLAUDE.md` conforme alle linee guida v2.4 (per l'archetipo C nessuna azione) (Refs #8).
+- `CLAUDE.md` conforme alle linee guida v2.5 (per il frontend nessuna azione) (Refs #10).
 
 ## v1.5.0 — 2027-01-01
 
